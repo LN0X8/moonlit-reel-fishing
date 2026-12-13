@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moonlit Reel</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1280" height="720" aria-label="Moonlit Reel fishing canvas"></canvas>
+
+    <!-- Slim sky-aligned top HUD bar (kept strictly above the waterline) -->
+    <header id="top-hud" class="hud-bar">
+      <div class="hud-group hud-left">
+        <div class="brand-badge">
+          <span class="brand-moon" aria-hidden="true"></span>
+          <span class="brand-title">MOONLIT REEL</span>
+        </div>
+        <div id="spot-switcher" class="spot-switcher" role="group" aria-label="Fishing spots"></div>
+        <div id="clock-pill" class="hud-pill clock-pill"></div>
+        <div id="wind-pill" class="hud-pill wind-pill"></div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div id="streak-pill" class="hud-pill streak-pill hidden"></div>
+        <div id="stats-pill" class="hud-pill stats-pill"></div>
+        <div class="hud-actions">
+          <button id="btn-log" class="hud-btn" type="button" title="Day Catch Log (L)">Log <kbd>L</kbd></button>
+          <button id="btn-shop" class="hud-btn hud-btn-gold" type="button" title="Tackle Shop (B / Tab)">Shop <kbd>B</kbd></button>
+          <button id="btn-help" class="hud-btn hud-btn-icon" type="button" title="Controls & Guide (H)">?</button>
+          <button id="btn-mute" class="hud-btn hud-btn-icon" type="button" title="Mute Audio (M)">♪</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Upper-right sky fight instrument (active only during a hooked fish fight; stays above waterline) -->
+    <section id="fight-hud" class="fight-hud hidden" aria-live="polite"></section>
+
+    <!-- Bottom-left dock-side gear & depth strip (tucked over the wooden pier pilings) -->
+    <aside id="dock-hud" class="dock-hud"></aside>
+
+    <!-- Toast banner in upper sky for concise status notifications -->
+    <div id="toast-banner" class="toast-banner hidden" aria-live="polite"></div>
+
+    <!-- Modal layer for Catch Card, Day Ledger, Tackle Shop, Day Summary, Help, and Pause -->
+    <div id="overlay-layer" class="overlay-layer hidden"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
